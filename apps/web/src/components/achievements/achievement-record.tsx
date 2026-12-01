@@ -39,22 +39,20 @@ export function AchievementCard({ achievement, locale, onOpen }: AchievementCard
     >
       <div className={cn('relative aspect-[4/3] w-full overflow-hidden', style.wash)}>
         {imageUrl ? (
-          <>
-            <img
-              src={imageUrl}
-              alt={achievement.eventName}
-              className="absolute inset-0 size-full object-cover"
-              loading="lazy"
-              decoding="async"
-              onError={() => setFailedImageUrl(imageUrl)}
-            />
-            <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/45 via-black/5 to-transparent"
-              aria-hidden="true"
-            />
-          </>
+          <img
+            src={imageUrl}
+            alt={achievement.eventName}
+            className="absolute inset-0 size-full object-cover"
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailedImageUrl(imageUrl)}
+          />
         ) : (
-          <Medal className={cn('absolute bottom-4 left-4 size-12', style.ink)} aria-hidden="true" />
+          <Medal
+            className={cn('absolute inset-0 m-auto size-14 opacity-35', style.ink)}
+            strokeWidth={1.25}
+            aria-hidden="true"
+          />
         )}
 
         <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3">
@@ -68,21 +66,6 @@ export function AchievementCard({ achievement, locale, onOpen }: AchievementCard
             <ArrowUpRight className="size-5" />
           </span>
         </div>
-
-        {imageUrl && (
-          <Medal
-            className="absolute bottom-4 left-4 size-12 text-white drop-shadow-sm"
-            aria-hidden="true"
-          />
-        )}
-        <span
-          className={cn(
-            'absolute right-4 bottom-4 font-semibold text-5xl leading-none tracking-tight',
-            imageUrl ? 'text-white drop-shadow-sm' : 'text-neutral-1000',
-          )}
-        >
-          {getAchievementYear(achievement)}
-        </span>
       </div>
 
       <div className="relative z-2 -mt-4 flex min-h-36 flex-1 flex-col rounded-xl bg-neutral-100 p-4 shadow-inset-top">
@@ -93,11 +76,16 @@ export function AchievementCard({ achievement, locale, onOpen }: AchievementCard
           {achievement.award}
         </p>
 
-        <div className="mt-auto flex min-w-0 flex-wrap items-center gap-2 pt-4">
-          <Badge variant="tutor" className={cn(style.wash, style.ink)}>
-            {getLevelLabel(achievement.level, locale)}
-          </Badge>
-          <span className="min-w-0 truncate text-muted-foreground text-xs">{displayName}</span>
+        <div className="mt-auto space-y-1.5 pt-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <Badge variant="tutor" className={cn(style.wash, style.ink)}>
+              {getLevelLabel(achievement.level, locale)}
+            </Badge>
+            <Badge variant="tutor" className="bg-background-cream text-neutral-1000">
+              {getAchievementYear(achievement)}
+            </Badge>
+          </div>
+          <p className="truncate text-muted-foreground text-xs">{displayName}</p>
         </div>
       </div>
     </button>

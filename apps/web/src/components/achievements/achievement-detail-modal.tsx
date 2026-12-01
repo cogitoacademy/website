@@ -7,7 +7,7 @@ import {
   ResponsiveModalDescription,
   ResponsiveModalTitle,
 } from '@/components/ui/responsive-modal';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -32,6 +32,8 @@ export function AchievementDetailModal({
   locale,
   onClose,
 }: AchievementDetailModalProps) {
+  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
+
   if (!achievement) return null;
 
   const style = getCategoryStyle(achievement.category);
@@ -41,6 +43,8 @@ export function AchievementDetailModal({
   const publicDocumentation = isSafeHttpUrl(achievement.documentationUrl)
     ? achievement.documentationUrl
     : null;
+  const imageUrl =
+    publicDocumentation && publicDocumentation !== failedImageUrl ? publicDocumentation : null;
 
   return (
     <ResponsiveModal open={Boolean(achievement)} onOpenChange={(open) => !open && onClose()}>
@@ -56,9 +60,24 @@ export function AchievementDetailModal({
             style.wash,
           )}
         >
-          <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-            <Medal className={cn('size-32 opacity-30', style.ink)} strokeWidth={1.25} />
-          </div>
+          {imageUrl ? (
+            <>
+              <img
+                src={imageUrl}
+                alt={achievement.eventName}
+                className="absolute inset-0 size-full object-cover"
+                onError={() => setFailedImageUrl(imageUrl)}
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10"
+                aria-hidden="true"
+              />
+            </>
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+              <Medal className={cn('size-32 opacity-30', style.ink)} strokeWidth={1.25} />
+            </div>
+          )}
 
           <div className="relative z-1 flex h-full flex-col justify-between p-6">
             <div className="flex items-start justify-between gap-4">
@@ -76,14 +95,11 @@ export function AchievementDetailModal({
               </Button>
             </div>
 
-            <div>
-              <p className="font-semibold text-7xl text-neutral-1000 leading-none tracking-tight">
-                {getAchievementYear(achievement)}
+            {imageUrl && (
+              <p className="font-medium text-[11px] text-white/85 uppercase tracking-[0.14em]">
+                {locale === 'id' ? 'Momen penyerahan' : 'Awarding moment'}
               </p>
-              <p className="mt-3 font-medium text-neutral-700 text-sm">
-                {getLevelLabel(achievement.level, locale)}
-              </p>
-            </div>
+            )}
           </div>
         </div>
 
@@ -100,6 +116,9 @@ export function AchievementDetailModal({
               <div className="flex flex-wrap gap-2 pt-1">
                 <Badge variant="tutor" className={cn(style.wash, style.ink)}>
                   {getLevelLabel(achievement.level, locale)}
+                </Badge>
+                <Badge variant="tutor" className="bg-background-cream text-neutral-1000">
+                  {getAchievementYear(achievement)}
                 </Badge>
                 <span className="inline-flex items-center gap-1.5 rounded-md bg-background-primary px-3 py-1.5 font-medium text-neutral-1000 text-sm">
                   <UserRound className="size-4" aria-hidden="true" />
