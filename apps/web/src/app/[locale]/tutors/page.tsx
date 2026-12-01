@@ -75,7 +75,7 @@ async function TutorContent({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-background">
-      <Container className="relative z-3 max-w-7xl gap-y-15 py-0">
+      <Container className="relative z-3 max-w-7xl gap-y-15 pt-0 pb-20 md:pb-30">
         <div className="max-w-4xl space-y-2">
           {/*<h1 className="font-bold text-4xl">{t("title")}</h1>*/}
 
@@ -111,7 +111,7 @@ export default async function TutorsPage({ params }: Props) {
       <Suspense
         fallback={
           <div className="min-h-screen bg-background">
-            <div className="mx-auto max-w-7xl px-4">
+            <div className="mx-auto max-w-7xl px-4 pb-20 md:pb-30">
               <div className="mb-8 space-y-2">
                 <Skeleton className="h-12 w-80" />
                 <Skeleton className="h-12 w-80" />
