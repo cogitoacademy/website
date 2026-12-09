@@ -36,7 +36,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { locale } = await params;
   if (!isBlogLocale(locale)) return {};
   const page = readPage((await searchParams).page);
-  const t = await getTranslations({ locale, namespace: 'blog.home' });
+  const t = await getTranslations({ locale, namespace: 'blog.meta' });
   const metadata = buildBlogHomeMetadata({
     locale,
     title: t('title'),

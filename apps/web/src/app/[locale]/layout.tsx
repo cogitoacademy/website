@@ -11,7 +11,7 @@ import '../../index.css';
 import Footer from '@/components/footer';
 import Header from '@/components/header';
 import Providers from '@/components/providers';
-import JsonLdProvider from '@/components/seo/json-ld-provider';
+import { OrganizationJsonLd } from '@/components/seo/organization-json-ld';
 import { routing } from '@/i18n/routing';
 import { BASE_URL } from '@/lib/constants';
 
@@ -37,9 +37,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const isId = locale === 'id';
 
-  const title = isId
-    ? 'Cogito Academy - Talent Incubator & Competition Training'
-    : 'Cogito Academy - Talent Incubator & Competition Training';
+  const title = 'Cogito Academy';
 
   const description = isId
     ? 'Cogito Academy adalah talent incubator yang memiliki misi untuk membentuk cendekiawan-juara kelas dunia. Transformasi potensi siswa menjadi prestasi terukur melalui metode pelatihan yang telah teruji.'
@@ -111,6 +109,7 @@ export async function generateMetadata({
       languages: {
         id: `${BASE_URL}/id`,
         en: `${BASE_URL}/en`,
+        'x-default': `${BASE_URL}/id`,
       },
     },
   };
@@ -134,12 +133,16 @@ export default async function LocaleLayout({
     <html lang={locale} suppressHydrationWarning>
       <head>
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-3D8XXQC8S7" />
-        <script dangerouslySetInnerHTML={{ __html: `
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', 'G-3D8XXQC8S7');
-        ` }} />
+        `,
+          }}
+        />
       </head>
       <body className={`${lexendDeca.variable} ${inter.variable} min-h-screen antialiased`}>
         <a
@@ -149,8 +152,8 @@ export default async function LocaleLayout({
           {locale === 'id' ? 'Lewati ke konten utama' : 'Skip to main content'}
         </a>
         <NextIntlClientProvider messages={messages}>
+          <OrganizationJsonLd />
           <Providers>
-            <JsonLdProvider />
             <Header />
             <main id="main-content">{children}</main>
             <Footer />

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/achievements',
     '/calendar',
     '/faq',
+    '/blog',
     '/contact',
     '/privacy-policy',
     '/terms-of-service',

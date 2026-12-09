@@ -24,7 +24,7 @@ describe('Blog metadata', () => {
       description: 'Cerita dan panduan.',
     });
 
-    expect(meta.title).toEqual({ absolute: 'Blog Cogito | Cogito Academy' });
+    expect(meta.title).toEqual({ absolute: 'Blog Cogito' });
     expect(meta.alternates.languages).toEqual({
       id: `${BASE_URL}/id/blog`,
       en: `${BASE_URL}/en/blog`,
@@ -41,7 +41,7 @@ describe('Blog metadata', () => {
       page: 2,
     });
 
-    expect(meta.title).toEqual({ absolute: 'Cogito Blog — Page 2 | Cogito Academy' });
+    expect(meta.title).toEqual({ absolute: 'Cogito Blog — Page 2' });
     expect(meta.alternates.languages['x-default']).toBe(`${BASE_URL}/en/blog?page=2`);
   });
 
