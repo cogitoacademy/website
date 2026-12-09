@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 import { FaqSection } from '@/components/landing/faq-section';
 import { FAQJsonLd } from '@/components/seo/json-ld';
 import { BASE_URL } from '@/lib/constants';
@@ -19,13 +19,23 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'faq.header' });
-  const title = `${t('title')}${t('titleHighlight')}`;
+  const isId = locale === 'id';
+  const title = isId ? 'FAQ Kelas Lomba Cogito Academy' : 'Cogito Academy Competition Class FAQ';
+  const description = isId
+    ? 'Jawaban seputar kelas lomba Cogito Academy: format kelas, jumlah pertemuan, tutor, kelas online dan offline Surabaya, dan cara mulai belajar.'
+    : 'Answers about Cogito Academy competition classes: class format, number of sessions, tutors, online and offline classes in Surabaya, and how to start learning.';
 
   return {
-    title,
-    description: t('subtitle'),
-    alternates: { canonical: `${BASE_URL}/${locale}/faq` },
+    title: { absolute: title },
+    description,
+    alternates: {
+      canonical: `${BASE_URL}/${locale}/faq`,
+      languages: {
+        id: `${BASE_URL}/id/faq`,
+        en: `${BASE_URL}/en/faq`,
+        'x-default': `${BASE_URL}/id/faq`,
+      },
+    },
   };
 }
 

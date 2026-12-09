@@ -19,13 +19,15 @@ export async function generateMetadata({
   const { locale } = await params;
   const isId = locale === 'id';
 
-  const title = isId ? 'Kalender Lomba' : 'Competition Calendar';
+  const title = isId
+    ? 'Kalender Lomba Pelajar SMP & SMA'
+    : 'Competition Calendar for Middle & High School Students';
   const description = isId
-    ? 'Temukan jadwal kompetisi nasional dan internasional yang telah dikurasi secara sistematis untuk mengembangkan potensi prestasi Anda.'
-    : 'Discover national and international competition schedules systematically curated to develop your achievement potential.';
+    ? 'Kumpulan lomba pelajar SMP dan SMA, nasional dan internasional: MUN, debat, WSC, esai, bisnis, olimpiade dan lainnya, lengkap dengan tautan resmi.'
+    : 'A curated list of national and international competitions for middle and high school students: MUN, debate, WSC, essay, business, olympiads and more, with official links.';
 
   return {
-    title,
+    title: { absolute: title },
     description,
     openGraph: {
       title,
@@ -46,6 +48,11 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: `${BASE_URL}/${locale}/calendar`,
+      languages: {
+        id: `${BASE_URL}/id/calendar`,
+        en: `${BASE_URL}/en/calendar`,
+        'x-default': `${BASE_URL}/id/calendar`,
+      },
     },
   };
 }

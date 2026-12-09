@@ -48,6 +48,11 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: `${BASE_URL}/${locale}/tutors`,
+      languages: {
+        id: `${BASE_URL}/id/tutors`,
+        en: `${BASE_URL}/en/tutors`,
+        'x-default': `${BASE_URL}/id/tutors`,
+      },
     },
   };
 }

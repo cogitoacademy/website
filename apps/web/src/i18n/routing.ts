@@ -1,9 +1,10 @@
 import { defineRouting } from 'next-intl/routing';
 import { createNavigation } from 'next-intl/navigation';
+import { DEFAULT_LOCALE } from '../lib/constants';
 
 export const routing = defineRouting({
   locales: ['id', 'en'],
-  defaultLocale: 'id',
+  defaultLocale: DEFAULT_LOCALE,
   localePrefix: 'always',
 });
 

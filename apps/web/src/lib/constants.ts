@@ -1,5 +1,6 @@
 export const APEX_HOST = 'cogitoacademy.id';
 export const CANONICAL_HOST = 'www.cogitoacademy.id';
+export const DEFAULT_LOCALE = 'id';
 
 const FALLBACK_BASE_URL = `https://${CANONICAL_HOST}`;
 

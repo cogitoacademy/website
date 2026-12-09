@@ -20,11 +20,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const isId = locale === 'id';
   const title = isId
-    ? 'Cogito Academy — Talent Incubator & Pelatihan Kompetisi'
-    : 'Cogito Academy — Talent Incubator & Competition Training';
+    ? 'Cogito Academy: Les MUN, Debat, WSC & Lomba Pelajar'
+    : 'Cogito Academy: Model UN, Debate & Competition Coaching';
   const description = isId
-    ? 'Cogito Academy membentuk cendekiawan-juara kelas dunia melalui pelatihan kompetisi yang terukur untuk MUN, WSC, debat, dan olimpiade.'
-    : 'Cogito Academy shapes world-class scholar-champions through measurable competition training for MUN, WSC, debate, and olympiads.';
+    ? "Pelatihan lomba MUN, World Scholar's Cup, debat, public speaking, esai dan lomba lainnya bersama #TutorJuara. Online se-Indonesia dan offline di Surabaya."
+    : "Coaching for students 12-18: Model UN, World Scholar's Cup, debate, public speaking, essays and more, with champion tutors. Online or in Surabaya.";
 
   return {
     title: { absolute: title },

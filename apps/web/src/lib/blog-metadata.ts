@@ -35,7 +35,7 @@ export function buildBlogHomeMetadata({
   const pageSuffix = page > 1 ? ` — Page ${page}` : '';
 
   return {
-    title: blogTitle(`${title}${pageSuffix}`),
+    title: { absolute: `${title}${pageSuffix}` },
     description,
     alternates: {
       canonical: `${BASE_URL}${path}${pageQuery}`,
