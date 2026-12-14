@@ -9,12 +9,19 @@ live per 10 Desember 2026:
 
 | Cek | Hasil sekarang | Target |
 |---|---|---|
-| `https://www.cogitoacademy.id/` | `308` → `/id` ✅ | `308` |
+| `https://www.cogitoacademy.id/` | `307` → `/id` atau `/en` sesuai cookie/bahasa browser | `307` (locale-aware, lihat catatan) |
 | `https://www.cogitoacademy.id/llms.txt` | `200 text/plain; charset=utf-8` ✅ | `200` |
 | Title `/id` | `Cogito Academy: Les MUN, Debat, WSC & Lomba Pelajar` ✅ | sesuai brief |
 | Organization JSON-LD di HTML awal `/id` | ada ✅ | ada |
 | `https://cogitoacademy.id/` | **`307`** ❌ | `308` |
 | `https://cogitoacademy.vercel.app/en` | `404 DEPLOYMENT_NOT_FOUND` | `308` atau hilang dari index |
+
+> **Catatan root `www`:** redirect `/` → `/id` tidak lagi dipaksa `308` dari
+> kode. `next-intl` memilih locale dari cookie `NEXT_LOCALE` atau
+> `Accept-Language`, dengan `/id` sebagai fallback. Ini memperbaiki language
+> switch: user yang memilih English tidak lagi dilempar balik ke `/id`, dan
+> browser tidak meng-cache redirect permanen. Dampak SEO tetap terjaga lewat
+> `canonical` + `hreflang` (`x-default` → `/id`) di metadata.
 
 Yang tersisa: **A. apex 307**, **B. kebijakan robots.txt AI**, **C. Search
 Console/Bing**, dan **D. review copy EN**.
@@ -285,7 +292,7 @@ di-push tanpa mengubah struktur.
 ## E. Checklist akhir
 
 - [ ] `curl -sI https://cogitoacademy.id/` → `308` ke `https://www.cogitoacademy.id/`
-- [ ] `curl -sI https://www.cogitoacademy.id/` → `308` ke `/id`
+- [ ] `curl -sI https://www.cogitoacademy.id/` → `307` ke `/id` (atau `/en` kalau cookie/Accept-Language English)
 - [ ] `curl -sI https://www.cogitoacademy.id/llms.txt` → `200 text/plain; charset=utf-8`
 - [ ] `curl -s https://www.cogitoacademy.id/id | grep -c EducationalOrganization` → `1`
 - [ ] Rich Results Test Organization di `/id` tanpa error

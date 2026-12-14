@@ -1,4 +1,4 @@
-import { APEX_HOST, CANONICAL_HOST, DEFAULT_LOCALE } from './constants';
+import { APEX_HOST, CANONICAL_HOST } from './constants';
 
 /**
  * The old Vercel production host duplicate; kept as a constant so the redirect
@@ -8,7 +8,12 @@ export const LEGACY_VERCEL_HOST = 'cogitoacademy.vercel.app';
 
 /**
  * Returns the permanent (308) redirect target for requests that should not keep
- * their current host or path, or null when the request can be handled in place.
+ * their current host, or null when the request can be handled in place.
+ *
+ * The locale-prefixed root (`/` to `/id` or `/en`) is intentionally not handled
+ * here: next-intl resolves it from the `NEXT_LOCALE` cookie or the
+ * `Accept-Language` header. Forcing the default locale with a 308 pinned
+ * English visitors to `/id` and cached the redirect in their browser.
  */
 export function permanentRedirectTarget(
   hostHeader: string | null | undefined,
@@ -20,10 +25,6 @@ export function permanentRedirectTarget(
 
   if (host === APEX_HOST || host === LEGACY_VERCEL_HOST) {
     return `https://${CANONICAL_HOST}${pathname}${search}`;
-  }
-
-  if (host === CANONICAL_HOST && pathname === '/') {
-    return `/${DEFAULT_LOCALE}${search}`;
   }
 
   return null;

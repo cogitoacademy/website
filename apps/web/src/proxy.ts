@@ -16,6 +16,8 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(target, request.url), 308);
   }
 
+  // `/` stays with next-intl so the locale comes from NEXT_LOCALE or
+  // Accept-Language instead of always landing on the default locale.
   return intlMiddleware(request);
 }
 
