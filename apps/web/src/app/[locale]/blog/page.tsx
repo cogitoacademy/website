@@ -13,7 +13,7 @@ import {
   type BlogCategory,
 } from '@/lib/blog-api';
 import { buildBlogHomeMetadata } from '@/lib/blog-metadata';
-import { blogHomePath } from '@/lib/blog-paths';
+import { blogHomePath, blogPageHref } from '@/lib/blog-paths';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -28,7 +28,8 @@ function readPage(value: string | string[] | undefined) {
   return Number.isFinite(parsed) && parsed > 0 ? Math.min(parsed, 1_000) : 1;
 }
 
-function pageHref(locale: string, page: number) {
+/** Plain anchor in the error state, so it needs the locale prefix itself. */
+function retryPageHref(locale: string, page: number) {
   return `${blogHomePath(locale as 'id' | 'en')}${page > 1 ? `?page=${page}` : ''}`;
 }
 
@@ -59,7 +60,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
   const page = readPage((await searchParams).page);
 
   const t = await getTranslations({ locale, namespace: 'blog.home' });
-  const retryHref = pageHref(locale, page);
+  const retryHref = retryPageHref(locale, page);
 
   let articles = null;
   let failed = false;
@@ -138,7 +139,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
                   >
                     {page > 1 ? (
                       <Link
-                        href={pageHref(locale, page - 1)}
+                        href={blogPageHref(page - 1)}
                         className="rounded-lg bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-700 ring-1 ring-neutral-200 transition hover:bg-neutral-200"
                       >
                         {t('previous')}
@@ -149,7 +150,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
                     <span className="text-sm text-neutral-500">{t('page', { page })}</span>
                     {hasNext ? (
                       <Link
-                        href={pageHref(locale, page + 1)}
+                        href={blogPageHref(page + 1)}
                         className="rounded-lg bg-primary-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-600"
                       >
                         {t('next')}
@@ -167,7 +168,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
                 </p>
                 {page > 1 ? (
                   <Link
-                    href={pageHref(locale, page - 1)}
+                    href={blogPageHref(page - 1)}
                     className="w-fit rounded-lg bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-700 ring-1 ring-neutral-200 transition hover:bg-neutral-200"
                   >
                     {t('previous')}
