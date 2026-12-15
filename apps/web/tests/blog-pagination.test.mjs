@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { blogHomePath, blogPageHref } from '../src/lib/blog-paths.ts';
+import { blogHomePath, blogPageHref, isOutOfRangeBlogPage } from '../src/lib/blog-paths.ts';
 
 describe('blog pagination hrefs', () => {
   test('keeps list pagination locale-less for next-intl Link', () => {
@@ -12,5 +12,11 @@ describe('blog pagination hrefs', () => {
   test('keeps plain error-retry anchors on the locale-prefixed path', () => {
     expect(blogHomePath('id')).toBe('/id/blog');
     expect(blogHomePath('en')).toBe('/en/blog');
+  });
+
+  test('flags pages beyond the last one as out of range', () => {
+    expect(isOutOfRangeBlogPage(1, 0)).toBe(false);
+    expect(isOutOfRangeBlogPage(2, 12)).toBe(false);
+    expect(isOutOfRangeBlogPage(2, 0)).toBe(true);
   });
 });
