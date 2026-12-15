@@ -12,6 +12,14 @@ export function blogPageHref(page: number) {
   return page > 1 ? `/blog?page=${page}` : '/blog';
 }
 
+/**
+ * A page beyond the last one is a 404 rather than an indexable empty list.
+ * Page 1 is allowed to be empty when nothing has been published yet.
+ */
+export function isOutOfRangeBlogPage(page: number, rowCount: number) {
+  return page > 1 && rowCount === 0;
+}
+
 export function articlePath(locale: BlogLocale, slug: string) {
   return `${blogHomePath(locale)}/${slug}`;
 }

@@ -13,7 +13,7 @@ import {
   type BlogCategory,
 } from '@/lib/blog-api';
 import { buildBlogHomeMetadata } from '@/lib/blog-metadata';
-import { blogHomePath, blogPageHref } from '@/lib/blog-paths';
+import { blogHomePath, blogPageHref, isOutOfRangeBlogPage } from '@/lib/blog-paths';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -45,12 +45,14 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     page,
   });
 
+  let rowCount = 0;
   try {
-    await getBlogArticles(locale, 1, page);
-    return metadata;
+    rowCount = (await getBlogArticles(locale, 1, page)).rows.length;
   } catch {
     return { ...metadata, robots: { index: false, follow: true } };
   }
+  if (isOutOfRangeBlogPage(page, rowCount)) notFound();
+  return metadata;
 }
 
 export default async function BlogPage({ params, searchParams }: Props) {
@@ -79,6 +81,8 @@ export default async function BlogPage({ params, searchParams }: Props) {
     if (error instanceof Error) console.error('Blog list request failed', error.message);
     failed = true;
   }
+
+  if (!failed && isOutOfRangeBlogPage(page, articles?.length ?? 0)) notFound();
 
   const hubs = categories.filter((category) => !category.parentId && category.articleCount >= 2);
 
