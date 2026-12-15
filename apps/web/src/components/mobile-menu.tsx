@@ -224,16 +224,27 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   {isId ? 'Navigasi Cepat' : 'Quick Navigation'}
                 </h3>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-                  {quickNavItems.map((item) => (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      onClick={onClose}
-                      className="font-medium text-neutral-700 text-sm min-[550px]:text-base"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
+                  {quickNavItems.map((item) =>
+                    item.href.startsWith('#') ? (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        onClick={onClose}
+                        className="font-medium text-neutral-700 text-sm min-[550px]:text-base"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={onClose}
+                        className="font-medium text-neutral-700 text-sm min-[550px]:text-base"
+                      >
+                        {item.label}
+                      </Link>
+                    ),
+                  )}
                 </div>
               </m.div>
             </div>
@@ -271,7 +282,13 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 </div>
               </div>
 
-              <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={onClose} className="w-full">
+              <a
+                href={APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onClose}
+                className="w-full"
+              >
                 <Button size="md" className="w-full">
                   <span>{t('hero.ctaPrimary')}</span>
                   <GraduationCapIcon weight="duotone" color="#ffffff" className="size-5" />
