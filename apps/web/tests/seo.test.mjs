@@ -55,11 +55,11 @@ describe('permanentRedirectTarget', () => {
     );
   });
 
-  test('makes the www root a permanent redirect to the default locale', () => {
-    expect(permanentRedirectTarget('www.cogitoacademy.id', '/')).toBe('/id');
-    expect(permanentRedirectTarget('www.cogitoacademy.id', '/', '?utm_source=newsletter')).toBe(
-      '/id?utm_source=newsletter',
-    );
+  test('leaves the www root to the locale middleware', () => {
+    expect(permanentRedirectTarget('www.cogitoacademy.id', '/')).toBeNull();
+    expect(
+      permanentRedirectTarget('www.cogitoacademy.id', '/', '?utm_source=newsletter'),
+    ).toBeNull();
   });
 
   test('leaves other hosts and paths alone', () => {
